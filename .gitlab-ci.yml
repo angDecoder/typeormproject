@@ -1,0 +1,46 @@
+variables:
+    SERVICE_NAME: "auth-server"
+    
+stages:
+  - build_image
+  - push_image
+  - deploy
+
+.scripts:
+  before_script:
+   - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+   -  aws eks update-kubeconfig --region $AWS_DEFAULT_REGION --name EKS-AIKKA
+
+  after_script:
+   - docker logout $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+   -  rm -rf ~/.kube/config
+
+build_image:
+  stage: build_image
+  extends:
+    - .scripts
+  only: 
+    - main
+  script:
+    - docker build -t $SERVICE_NAME .
+    - docker tag $SERVICE_NAME:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/aikka-$SERVICE_NAME:latest
+
+
+push_image:
+  stage: push_image
+  extends:
+    - .scripts
+  only: 
+    - main
+  script:
+    - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/aikka-$SERVICE_NAME:latest
+
+deploy:
+  stage: deploy
+  extends:
+    - .scripts
+  only: 
+    - main
+  script:
+    - kubectl rollout restart deployment $SERVICE_NAME -n aikka
+    - kubectl rollout status deployment $SERVICE_NAME -n aikka

@@ -1,0 +1,7 @@
+node_modules*
+package-lock.json
+.idea/*
+.idea/workspace.xml
+.idea/*iml
+config/local.json
+.env
