@@ -24,6 +24,7 @@ exports.responseHttpStatus = {
 
 exports.modules  = {
   auth : "auth",
+  order : "order",
 }
 
 exports.permissions  = {

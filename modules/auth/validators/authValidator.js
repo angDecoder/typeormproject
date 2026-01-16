@@ -19,7 +19,27 @@ exports.loginUser = async (req, res, next) => {
     password : Joi.string().required(),
   });
 
-  let reqBody     = { ... req.query };
+  let reqBody     = { ... req.body };
+  let request     = { ... req, headers: req.headers };
+
+  let validFields = await validator.validateFields(req.apiReference, request, reqBody, res, schema, headerSchema);
+  if (validFields) {
+    next();
+  }
+};
+
+exports.registerUser = async (req, res, next) => {
+  req.apiReference = {
+    module      : apiReferenceModule,
+    api         : "registerUser"
+  };
+
+  const schema = Joi.object().keys({
+    email : Joi.string().email().required(),
+    password : Joi.string().required(),
+  });
+
+  let reqBody     = { ... req.body };
   let request     = { ... req, headers: req.headers };
 
   let validFields = await validator.validateFields(req.apiReference, request, reqBody, res, schema, headerSchema);

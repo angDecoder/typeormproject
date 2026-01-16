@@ -1,0 +1,7 @@
+"use strict";
+
+exports.ORDER_STATUS = {
+  CANCELLED : "CANCELLED",
+  PENDING : "PENDING",
+  CONFIRMED : "CONFIRMED",
+}

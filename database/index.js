@@ -21,11 +21,18 @@ const AppDataSource = new DataSource({
   password    : DB_CONFIG.DB_PASSWORD,
   database    : process.env.DB_NAME,
 
-  synchronize : false, 
+  synchronize : true, 
   logging     : true,
 
   entities: [__dirname + '/entity/*.js'],
   // migrations: [__dirname + '/migration/*.js'],
 });
 
-module.exports = { AppDataSource };
+const lockMode = {
+  PESSIMISTIC_WRITE : "pessimistic_write"
+}
+
+module.exports = { 
+  AppDataSource,
+  lockMode
+};

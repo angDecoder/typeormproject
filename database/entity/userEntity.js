@@ -1,29 +1,47 @@
 "use strict";
 
-const { EntitySchema } = require('typeorm');
+const { EntitySchema } = require("typeorm");
 
 module.exports = new EntitySchema({
-  name: 'User',
-  tableName: 'tb_users',
+  name: "User",
+  tableName: "tb_users",
+
   columns: {
     id: {
       type: Number,
       primary: true,
       generated: true,
     },
-    name: {
-      type: String,
-      nullable: false,
+
+    accessToken : {
+      type : String,
+      default : "",
     },
+
     email: {
       type: String,
       unique: true,
       nullable: false,
     },
+
     passwordHash: {
       type: String,
-      unique: false,
       nullable: false,
-    }
+    },
+
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+
+    dateCreated: {
+      type: "timestamp",
+      createDate: true,
+    },
+
+    dateModified: {
+      type: "timestamp",
+      updateDate: true,
+    },
   },
 });

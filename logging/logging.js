@@ -9,6 +9,7 @@ const moment                          = require('moment');
 const fileSwitches  = {
   startup       : true,
   auth          : true,
+  order         : true,
 };
 
 const modules = {
@@ -17,6 +18,12 @@ const modules = {
   },
   auth : {
     loginUser   : true,
+    registerUser: true,
+  },
+  order : {
+    createOrder   : true,
+    searchOrder: true,
+    cancelOrder: true,
   }
 };
 

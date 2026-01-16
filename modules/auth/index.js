@@ -7,6 +7,7 @@ const authValidator                   = require("./validators/authValidator");
 
 
 
-router.use("/login",          authValidator.loginUser,        authController.loginUser);
+router.post("/login",          authValidator.loginUser,        authController.loginUser);
+router.post("/register",       authValidator.registerUser,     authController.registerUser);
 
 module.exports = router;
